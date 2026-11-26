@@ -1,0 +1,189 @@
+<!doctype html>
+<html data-luz-template="design-document-page" lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业业务流程图册</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%20role%3D%22img%22%3E%3Ctitle%3E%E5%A5%91%E5%8D%B0%3C%2Ftitle%3E%3Cpath%20fill%3D%22%23C71D23%22%20fill-rule%3D%22evenodd%22%20d%3D%22M8%204h10l8%207v13a4%204%200%200%201-4%204H8a3%203%200%200%201-3-3V7a3%203%200%200%201%203-3Zm10%205v4h5Zm-7%2010%203%204%208-7-2-2-6%205-1-2Z%22%2F%3E%3C%2Fsvg%3E">
+<style>
+/* 骨架：阅读型网页，文字层级用下面夹在两行注释里的 Markdown 层级段（桌面正文 18、手机 16，母本 references/md-type.css，不手改，同步见 scripts/sync_md_type.py），字重 400/600（标题 700），只用细线与浅底，不用卡片阴影；页面底与主色换成本次主题的值 */
+:root{color-scheme:light;--canvas:#FFFFFF;--paper:#FFFFFF;--ink:#202124;--muted:#5F6368;--line:#DADCE0;--accent:#0958D9;--tint:#E6F4FF;--radius:8px}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:"PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif}main{width:min(880px,calc(100% - 32px));margin:24px auto;padding:48px;border-radius:var(--radius);background:var(--paper)}
+/* luz-md-type:start
+   阅读型网页的 Markdown 层级（母本：Luz-Design/references/md-type.css）。其他技能的样式文件里夹着同一段，
+   改这里之后运行 py -X utf8 scripts/sync_md_type.py --write 同步，不要在别处手改（不带参数运行只报告 SAME 或 DIFF）。
+   规则见 file-design.html 网页文件 › 排版参数（逐级数值表）与 visual-design.html 一 › 字体与字号 › 字阶表的阅读型网页一行：手机（小于 768）与桌面（768 及以上）各一套字号，
+   桌面正文 18，手机 16；每一级的字号、字重、行高、上下留白固定，页面只取这些级别，不另造样式。
+   只管文字层级，不管容器宽度、颜色主题与组件：颜色取页面已有的变量，缺省用下面的回退值。 */
+:root {
+  --md-body: 16px;  --md-body-lh: 1.75;
+  --md-h1: 28px;  --md-h2: 24px;  --md-h3: 20px;  --md-h4: 16px;  --md-h5: 14px;  --md-h6: 14px;
+  --md-table: 14px;  --md-aux: 14px;  --md-code: 14px;
+  --md-measure: 42em;
+}
+@media (min-width: 768px) {
+  :root {
+    --md-body: 18px;  --md-body-lh: 1.8;
+    --md-h1: 36px;  --md-h2: 28px;  --md-h3: 22px;  --md-h4: 18px;  --md-h5: 16px;  --md-h6: 14px;
+    --md-table: 16px;  --md-aux: 14px;  --md-code: 16px;
+  }
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font-size: var(--md-body); line-height: var(--md-body-lh); font-weight: 400; font-kerning: normal; text-rendering: optimizeLegibility; overflow-wrap: break-word; }
+h1, h2, h3, h4, h5, h6 { font-family: inherit; font-style: normal; letter-spacing: 0; text-wrap: balance; }
+h1 { margin: 0 0 24px; font-size: var(--md-h1); line-height: 1.25; font-weight: 700; }
+h2 { margin: 56px 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line, #d7e0e8); font-size: var(--md-h2); line-height: 1.3; font-weight: 700; }
+h3 { margin: 40px 0 12px; font-size: var(--md-h3); line-height: 1.4; font-weight: 600; }
+h4 { margin: 28px 0 8px; font-size: var(--md-h4); line-height: 1.5; font-weight: 600; }
+h5 { margin: 24px 0 8px; font-size: var(--md-h5); line-height: 1.5; font-weight: 600; color: var(--muted, var(--ink-2, #526071)); }
+h6 { margin: 20px 0 8px; font-size: var(--md-h6); line-height: 1.5; font-weight: 600; color: var(--muted, var(--ink-2, #526071)); }
+p { margin: 0 0 16px; }
+p, ul, ol, dl, blockquote { max-width: var(--md-measure); }
+ul, ol { margin: 0 0 16px; padding-left: 1.6em; }
+li { margin: 0; }
+li + li { margin-top: 6px; }
+li > ul, li > ol { margin: 6px 0 0; }
+ul { list-style: disc; }
+ul ul { list-style: circle; }
+ul ul ul { list-style: square; }
+li::marker { color: var(--muted, var(--ink-2, #526071)); }
+dt { font-weight: 600; }
+dd { margin: 2px 0 12px; padding-left: 1em; }
+strong, b { font-weight: 600; }
+em, i, cite, address { font-style: normal; font-weight: 600; }
+blockquote { margin: 0 0 16px; padding: 4px 0 4px 16px; border-left: 4px solid var(--line, #d7e0e8); color: var(--muted, var(--ink-2, #526071)); }
+blockquote > :last-child { margin-bottom: 0; }
+hr { margin: 40px 0; border: 0; border-top: 1px solid var(--line, #d7e0e8); }
+small, figcaption, caption, time, .aux, .src { font-size: var(--md-aux); line-height: 1.6; }
+caption, figcaption { margin: 0; padding: 0 0 10px; color: var(--muted, var(--ink-2, #526071)); text-align: center; }
+caption { caption-side: top; }
+table { font-size: var(--md-table); line-height: 1.65; font-variant-numeric: tabular-nums; }
+th { font-weight: 600; }
+td > :last-child, th > :last-child { margin-bottom: 0; }
+code, kbd, samp, pre { font-family: "Cascadia Mono", "Consolas", "Microsoft YaHei", monospace; font-size: var(--md-code); line-height: 1.6; }
+code, kbd, samp { padding: 2px 6px; border-radius: 8px; background: var(--surface-soft, var(--surface-2, #edf3f7)); overflow-wrap: anywhere; }
+pre { margin: 0 0 16px; padding: 16px 20px; overflow: auto; border: 1px solid var(--line, #d7e0e8); border-radius: 8px; background: var(--surface, #f7f9fc); }
+pre code { padding: 0; border-radius: 0; background: none; font-size: inherit; }
+@media print {
+  :root { --md-body: 11pt; --md-body-lh: 1.7; --md-h1: 22pt; --md-h2: 17pt; --md-h3: 14pt; --md-h4: 12pt; --md-h5: 11pt; --md-h6: 10.5pt; --md-table: 10.5pt; --md-aux: 10.5pt; --md-code: 10.5pt; }
+}
+/* luz-md-type:end */
+table{width:100%;border-collapse:collapse}th,td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}th{background:var(--tint)}td:first-child{text-align:left}
+@media(max-width:767px){main{width:auto;margin:0;padding:32px 16px;border-radius:0}}
+@media print{body{background:#fff}main{margin:0;width:auto;padding:0}section{break-inside:avoid-table-row}}
+
+:root{--ink:#202936;--muted:#525f70;--line:#dce2eb;--accent:#0958D9;--tint:#E6F4FF;--soft:#f8faff}
+main{width:min(1360px,calc(100% - 64px));margin:0 auto;padding:40px 0 64px;border-radius:0}
+button,input,select{font-family:inherit;font-size:var(--md-table);color:var(--ink)}
+button{min-height:44px;padding:9px 14px;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:600}
+button:hover{background:var(--soft);border-color:#b6c7df}button:disabled{color:#7b8495;cursor:default}
+button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}input:focus-visible,select:focus-visible{outline:none;border-color:var(--ink)}
+a{color:#074bb5;text-decoration:underline;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+h1{margin-bottom:24px}#selection-title{margin-top:0}#flow-title{margin-top:32px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 3px 12px;scrollbar-width:thin;max-width:100%}
+.tabs button{flex:0 0 auto;white-space:nowrap;border-color:transparent;border-radius:6px;background:transparent;font-weight:400}
+.tabs button[aria-selected=true]{background:var(--tint);color:#06439f;font-weight:600;border-color:#b7d7fa}
+#perspective-tabs{border-bottom:1px solid var(--line);margin-bottom:20px}
+#perspective-tabs button{font-size:var(--md-body)}
+.journey-chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 20px;max-width:none;list-style:none;padding:0;margin:18px 0}
+.journey-chain li{margin:0;min-width:0;position:relative}
+.journey-chain li:not(:last-child)::after{content:'→';position:absolute;right:-17px;top:20px;color:var(--muted);font-size:14px}
+.journey-chain button{width:100%;height:100%;text-align:left;padding:12px;background:#fff;font-weight:400}
+.journey-chain button[aria-current=step]{border-color:var(--accent);background:var(--tint)}
+.journey-chain strong{display:block;font-size:var(--md-table)}.journey-chain span{display:block;font-size:var(--md-aux);color:var(--muted);margin-top:6px}
+.scope-support{font-size:var(--md-table);margin:14px 0}.scope-support summary{cursor:pointer}.inline-actions{display:flex;gap:6px 22px;flex-wrap:wrap;margin:10px 0}
+.dept-filter{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0}.dept-filter .field{flex:0 1 auto;min-width:150px;max-width:350px}
+#system-summary,#stage-context,#selection-context{font-size:var(--md-table);max-width:70em;margin:14px 0}
+#system-summary p{max-width:none;margin-bottom:6px}
+.feature-rules{border-left:3px solid #b7d7fa;padding-left:14px;margin:20px 0}.feature-rules h3{margin:0 0 8px;font-size:var(--md-table)}
+.feature-rules p{max-width:70em;font-size:var(--md-table);margin:6px 0}.feature-steps{display:flex;flex-wrap:wrap;gap:4px 18px;max-width:none;margin:10px 0}
+.feature-steps button{font-size:var(--md-aux);font-weight:400}.feature-steps button[aria-pressed=true]{color:#06439f;background:var(--tint)}
+#back-context{margin:14px 0 0}#node-drilldowns h4{margin:20px 0 6px}.current-scope{font-size:var(--md-aux);color:var(--muted);margin-top:10px}
+@media(max-width:1100px){.journey-chain{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px){.journey-chain{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}.journey-chain li::after{display:none}.journey-chain button{padding:10px}.dept-filter{flex-wrap:nowrap;gap:12px}.dept-filter .field{min-width:0;flex:1}#perspective-tabs button{font-size:var(--md-table);padding:9px 10px}}
+#department-tabs{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.industry-summary{margin:4px 0 16px}.industry-summary summary{font-size:var(--md-table);color:var(--muted);cursor:pointer}
+.industry-summary p{font-size:var(--md-table);margin-top:10px;max-width:none}
+.picker-row{display:flex;gap:18px;align-items:end;flex-wrap:wrap;margin:16px 0 0}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field:first-child{flex:1;max-width:720px}
+.field label{font-size:var(--md-aux);font-weight:600}.field select,.field input{height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0;width:100%}
+.search-line{display:flex;gap:6px}.search-line input{max-width:250px}.search-line button{font-size:var(--md-aux);white-space:nowrap;font-weight:400}
+#department-note{margin:16px 0 0;font-size:var(--md-table);border-left:3px solid #b7d7fa;padding-left:12px}
+.scope-lines{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0 0 16px}.scope-lines p{font-size:var(--md-table);margin:0}.scope-lines strong{display:block;font-size:var(--md-aux);color:var(--muted)}
+#flow-note{font-size:var(--md-table);max-width:70em}#source-inline{font-size:var(--md-aux);color:var(--muted);margin:12px 0}
+#view-tabs{border-bottom:1px solid var(--line);margin-bottom:24px}
+.diagram-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);gap:28px;align-items:start}
+.figure-box{min-width:0}#graph{border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:740px;background:#fff;scrollbar-gutter:stable}
+#graph svg{display:block;max-width:none}.main-edge{stroke:#7b8495;stroke-width:1.5;fill:none}.branch-edge{stroke:#7b8495;stroke-dasharray:4 4;stroke-width:1;fill:none}
+.graph-node rect{fill:#f8faff;stroke:#cbd5e3;stroke-width:1}.graph-node.selected rect{fill:#E6F4FF;stroke:#0958D9;stroke-width:2}.graph-node:hover rect{fill:#eaf3fd}.graph-node,.branch-node{cursor:pointer}
+.branch-node rect{fill:#fff;stroke:#b4bdcb;stroke-dasharray:4 3}.branch-node:hover rect{fill:#f8faff}
+.svg-title{font-family:inherit;font-size:16px;font-weight:600;fill:#202936}.svg-caption{font-family:inherit;font-size:14px;font-weight:400;fill:#435166}
+.legend{font-size:var(--md-aux);margin:10px 0;color:var(--muted)}
+.detail-pane{min-width:0;border-left:1px solid var(--line);padding-left:24px}#node-title{margin:0 0 10px;scroll-margin-top:20px}#node-role{font-size:var(--md-aux);color:var(--muted);margin-bottom:20px}
+.node-data{max-width:none;margin:0}.node-data dt{font-size:var(--md-aux);color:var(--muted);margin-top:18px}.node-data dd{font-size:var(--md-table);margin:4px 0 0;padding:0}.node-data ul{max-width:none;padding-left:1.3em;margin:0}
+.small-note{display:block;font-size:var(--md-aux);color:var(--muted);margin-top:6px}.node-actions{display:flex;align-items:center;gap:8px;margin:20px 0}.node-actions span{margin:0 auto;font-size:var(--md-aux)}
+.branch-detail{border-top:1px solid var(--line);padding:14px 0;font-size:var(--md-table)}.branch-detail p{margin:6px 0;max-width:none}.branch-detail strong{font-weight:600}.text-button{border-color:transparent;color:#074bb5;text-align:left;padding:6px 0;min-height:40px;background:transparent;font-size:var(--md-table);font-weight:400}
+.table-scroll{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:8px}.table-scroll table{min-width:1050px;table-layout:fixed}.table-scroll th:first-child{width:200px}.table-scroll th,.table-scroll td{text-align:left;vertical-align:top;padding:12px 16px}.table-scroll thead th{text-align:center}.table-scroll tbody th{background:#f8faff;font-weight:600}
+#control-panel h3,#sources-panel h3{margin-top:28px}.exception h3{font-size:var(--md-table);font-weight:600}.exception .branch-detail{border-top:0;padding-top:0}#exception-list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}#controls ul{max-width:70em}
+#sources-list{list-style:none;padding:0;max-width:78em}#sources-list>li{padding:18px 0;border-bottom:1px solid var(--line);font-size:var(--md-table)}#sources-list p{margin-top:10px;font-size:var(--md-table)}
+.rules-table{width:100%;min-width:650px}.rules-table th:first-child{width:160px}.rules-table td{text-align:left}.terms{font-size:var(--md-table)}
+#related{display:flex;gap:6px 28px;flex-wrap:wrap}#related-section h2{margin-top:40px}#no-results{padding:24px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}#print-content{display:none}
+@media(max-width:1100px){.diagram-layout{grid-template-columns:minmax(0,1fr) minmax(300px,.8fr)}main{width:calc(100% - 40px)}}
+@media(max-width:899px){.diagram-layout{grid-template-columns:1fr}.detail-pane{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}#graph{max-height:520px}.scope-lines{grid-template-columns:1fr;gap:10px}}
+@media(max-width:767px){main{width:auto;margin:0;padding:28px 16px 48px}.picker-row{gap:12px;display:block}.field{margin-top:12px}.field:first-child{max-width:none}.search-line input{max-width:none}#exception-list{grid-template-columns:1fr}.tabs{margin-right:0}#flow-title{overflow-wrap:anywhere}.legend{line-height:1.6}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{#document-content{display:none}#print-content{display:block}main{width:auto;margin:0;padding:0}#print-content section{break-inside:auto}#print-content h3{break-after:avoid}#print-content p,#print-content ul{max-width:none}#print-content li{break-inside:avoid}a{color:#202936}}
+
+.function-choice{max-width:720px;margin:0 0 18px}.function-map{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:20px;margin:20px 0 28px}.function-map section{min-width:0;border-top:2px solid var(--line);padding:14px 0;max-height:360px;overflow:auto}.function-map h3{font-size:var(--md-table);margin:0 0 12px}.function-map p{font-size:var(--md-table);margin:6px 0}.function-map button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;font-weight:400;font-size:var(--md-aux);padding:8px 0;color:#074bb5}.function-map .function-current{border-color:var(--accent);background:var(--soft);padding:14px 16px}.function-basics{display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px 20px;max-width:78em;font-size:var(--md-table)}.function-basics dt{font-size:var(--md-aux);color:var(--muted)}.function-basics dd{margin:0;padding:0}.function-operations{margin:24px 0;font-size:var(--md-table)}summary{cursor:pointer}.contract-columns{display:grid;grid-template-columns:1fr 1fr;gap:28px}.contract-columns>section{min-width:0}.contract-columns h3,.product-section h3{margin:28px 0 12px}.contract-edge{padding:16px 0;border-top:1px solid var(--line);font-size:var(--md-table)}.edge-kind{display:inline-block;font-size:var(--md-aux);color:var(--muted);margin-right:8px}.edge-trigger{display:block;font-size:var(--md-aux);color:var(--muted);margin:6px 0 0 20px}.contract-data{max-width:none;margin:18px 0 8px}.contract-data dt{font-size:var(--md-aux);color:var(--muted);margin-top:12px}.contract-data dd{padding:0;margin:4px 0}.edge-operation{display:block}.product-function{border-top:1px solid var(--line);padding:16px 0;font-size:var(--md-table)}.product-function p{max-width:76em;margin:12px 0}.product-function summary{overflow-wrap:anywhere}.product-section{margin:28px 0}.function-map button:focus-visible{outline-offset:-2px}
+@media(max-width:899px){.function-map{grid-template-columns:1fr}.function-map section{max-height:240px}.function-map .function-current{max-height:none}.contract-columns{grid-template-columns:1fr;gap:0}.function-basics{grid-template-columns:1fr;gap:4px}.function-basics dt{margin-top:12px}.function-basics dd{margin-bottom:6px}}
+</style>
+</head>
+<body>
+<main data-artifact="document">
+<h1>企业业务流程图册</h1>
+<section id="document-content">
+<h2 id="selection-title" class="sr-only">业务导航</h2>
+<div id="perspective-tabs" class="tabs" role="tablist" aria-label="业务导航"></div>
+<div id="perspective-panel" role="tabpanel">
+ <section id="industry-controls">
+  <div id="industry-tabs" class="tabs" role="tablist" aria-label="行业"></div>
+  <div id="industry-panel" role="tabpanel">
+   <p id="industry-note" class="terms"></p>
+   <ol id="journey-chain" class="journey-chain" aria-label="行业完整业务链"></ol>
+   <div id="stage-context"></div>
+   <details class="scope-support"><summary>条件流程与共用支持</summary><div id="journey-conditional" class="inline-actions"></div><div id="journey-support" class="inline-actions"></div></details>
+  </div>
+ </section>
+ <section id="department-controls" hidden>
+  <div id="department-tabs" class="tabs" role="tablist" aria-label="部门"></div>
+  <div id="department-panel" role="tabpanel">
+   <div class="dept-filter"><div class="field"><label for="system-picker">业务系统</label><select id="system-picker"></select></div><div class="field"><label for="sector-picker">适用行业</label><select id="sector-picker"></select></div></div>
+   <div id="system-summary"></div>
+  </div>
+ </section>
+  <div class="picker-row"><div class="field"><label id="flow-picker-label" for="flow-picker">业务流程</label><select id="flow-picker"></select></div><div class="field"><label id="search-label" for="flow-search">在本行业查找动作、岗位或单据</label><div class="search-line"><input id="flow-search" type="search" placeholder="例如：贴标、拣货、报销"><button id="clear-search" type="button">清空</button></div></div></div>
+  <button id="back-context" type="button" hidden>返回原流程</button>
+  <p id="selection-context" hidden></p>
+  <section id="feature-summary" class="feature-rules" hidden></section>
+  <p id="no-results" hidden>没有匹配流程。调整关键词或清空筛选后查看。</p>
+  <div id="flow-content">
+   <h2 id="flow-title"></h2>
+   <div class="scope-lines"><p><strong>从哪里开始</strong><span id="trigger"></span></p><p><strong>到什么状态结束</strong><span id="finish"></span></p></div>
+   <p id="flow-note"></p><p id="source-inline"></p>
+   <div id="view-tabs" class="tabs" role="tablist" aria-label="流程视角"></div>
+   <section id="diagram-panel" role="tabpanel" aria-labelledby="view-diagram"><div class="diagram-layout"><div class="figure-box"><div id="graph" tabindex="0" aria-label="可滚动业务流程图"></div><p class="legend">实线：满足完成条件后的交接；虚线：条件分支。点选节点查看操作与数据变化。</p></div><div class="detail-pane"><h3 id="node-title" tabindex="-1"></h3><p id="node-role"></p><div id="node-detail"></div><div class="node-actions"><button id="node-prev" type="button">上一步</button><span id="node-position"></span><button id="node-next" type="button">下一步</button></div><div id="node-branches"></div><div id="node-drilldowns"></div></div></div></section>
+   <section id="handoff-panel" role="tabpanel" aria-labelledby="view-handoff" hidden><div class="table-scroll" tabindex="0" aria-label="数据与交接表"><table><caption>岗位、单据、状态及交接凭证</caption><thead><tr><th scope="col">步骤 / 责任人</th><th scope="col">输入数据</th><th scope="col">前后变化</th><th scope="col">去向 / 接手人</th><th scope="col">完成凭证</th></tr></thead><tbody id="handoff-body"></tbody></table></div></section>
+   <section id="functions-panel" role="tabpanel" aria-labelledby="view-functions" hidden><div id="functions-content"></div></section>
+   <section id="control-panel" role="tabpanel" aria-labelledby="view-control" hidden><h3>授权与异常</h3><div id="controls"></div><h3>分支如何处理</h3><div id="exception-list"></div></section>
+   <section id="sources-panel" role="tabpanel" aria-labelledby="view-sources" hidden><h3>采用前确认</h3><div class="table-scroll"><table class="rules-table"><caption>企业需要确认的业务规则</caption><thead><tr><th>事项</th><th>确认内容</th></tr></thead><tbody><tr><th>岗位与授权</th><td>实际经办、审批、执行、复核和代理人；额度、范围、期限与升级路径。</td></tr><tr><th>数据口径</th><td>数量单位与包装换算；可用、待检、占用、在途、实耗；收发与记账确认时点。</td></tr><tr><th>业务条件</th><td>预算、信用、账期、质量标准、抽样、容差、合同、售后与计费规则。</td></tr><tr><th>系统处理</th><td>自动规则是否已启用；未启用时谁补录、谁复核；单据状态与实际事实是否一致。</td></tr><tr><th>行业适用</th><td>经营模式、专业资质与具体地区要求；受监管行业需补充专项流程。</td></tr></tbody></table></div><p class="terms">这是基于公开手册整理的业务参考。岗位拆分、交接和控制点属于本次流程设计；品牌手册中的特定设置不表示所有企业或产品默认具备。</p><details><summary>业务办理位置释义</summary><p class="terms">ERP：企业资源计划；WMS：仓储管理；MES：制造执行；QMS：质量管理；HR：人力资源；CRM：客户关系；OMS：订单管理；POS：门店收银。BOM 是物料清单，MRP 是物料需求计划。这里只说明在哪里办理什么业务。</p></details><h3>原文依据</h3><ul id="sources-list"></ul></section>
+   <section id="related-section"><h2>接着看相关流程</h2><div id="related"></div></section>
+  </div>
+</div>
+</section>
+<div id="print-content"></div><span id="live-status" class="sr-only" aria-live="polite"></span>
+</main>
+<!-- WORKFLOW_DATA -->
+<!-- WORKFLOW_SCRIPT -->
+</body>
+</html>
