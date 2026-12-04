@@ -1,0 +1,1400 @@
+{
+  "version": 1,
+  "id": "acquisition",
+  "title": "小红书获客业务动线",
+  "goal": "为一个主题找到相关笔记，从评论识别需求并将值得跟进的用户收入客户池。",
+  "receipt": "收藏或标记完成后，在客户池按用户 ID 回读，并能找回促成判断的那条原始评论。",
+  "start": "login",
+  "route": [
+    "login",
+    "bind",
+    "account",
+    "desk",
+    "topic",
+    "keywords",
+    "collect",
+    "notes",
+    "comments",
+    "pool"
+  ],
+  "steps": [
+    {
+      "id": "login",
+      "title": "登录应用",
+      "stage": "账号接入",
+      "role": "获客运营",
+      "page": "App › 登录页",
+      "entry": "获客运营第一次打开应用，当前未登录。",
+      "fields": [
+        {
+          "id": "account",
+          "label": "账号",
+          "type": "text",
+          "required": true,
+          "rule": "填写已开通的获客账号",
+          "example": "运营账号"
+        },
+        {
+          "id": "password",
+          "label": "密码",
+          "type": "password",
+          "required": true,
+          "rule": "输入时遮盖字符",
+          "example": "••••••••"
+        }
+      ],
+      "data": [
+        {
+          "label": "登录状态",
+          "where": "登录表单下方",
+          "source": "身份验证结果",
+          "example": "待登录 / 登录失败"
+        }
+      ],
+      "actions": [
+        {
+          "id": "sign-in",
+          "label": "登录",
+          "slot": "form",
+          "place": "登录卡底部",
+          "when": "账号与密码已填写",
+          "reads": "账号与密码",
+          "writes": "验证通过后建立登录会话",
+          "result": "进入平台账号绑定页",
+          "to": "bind",
+          "submit": true
+        }
+      ],
+      "exceptions": [
+        {
+          "condition": "账号或密码错误",
+          "feedback": "在登录页显示错误",
+          "recover": "核对账号和密码后重新登录",
+          "to": "login"
+        }
+      ],
+      "process": "校验账号和密码。通过后建立登录会话，首次登录进入平台账号绑定。",
+      "screen": {
+        "title": "登录获客应用",
+        "blocks": [
+          {
+            "kind": "fields"
+          },
+          {
+            "kind": "summary",
+            "items": [
+              [
+                "登录状态",
+                "待登录"
+              ]
+            ]
+          }
+        ],
+        "compact": true
+      }
+    },
+    {
+      "id": "bind",
+      "title": "绑定小红书账号",
+      "stage": "账号接入",
+      "role": "获客运营",
+      "page": "我的 › 平台账号 › 绑定账号",
+      "entry": "已登录，尚待选择平台账号。",
+      "fields": [
+        {
+          "id": "account",
+          "label": "小红书账号",
+          "type": "select",
+          "required": true,
+          "rule": "选择当前获客账号要绑定的小红书账号",
+          "example": "山岚整理社",
+          "options": [
+            "山岚整理社"
+          ],
+          "default": "山岚整理社"
+        }
+      ],
+      "data": [
+        {
+          "label": "平台与账号",
+          "where": "授权卡",
+          "source": "当前选定的平台账号",
+          "example": "小红书 · 山岚整理社"
+        },
+        {
+          "label": "绑定状态",
+          "where": "授权卡",
+          "source": "账号授权结果",
+          "example": "待绑定 / 已绑定"
+        }
+      ],
+      "actions": [
+        {
+          "id": "bind-account",
+          "label": "同意并绑定",
+          "slot": "form",
+          "place": "授权卡底部",
+          "when": "已选择账号",
+          "reads": "平台与所选账号",
+          "writes": "写入账号绑定关系",
+          "result": "显示已绑定，进入账号同步",
+          "to": "account",
+          "submit": true
+        },
+        {
+          "id": "decline",
+          "label": "暂不授权",
+          "slot": "body",
+          "place": "授权卡操作区",
+          "when": "尚未绑定",
+          "reads": "当前选择",
+          "writes": "保留待绑定状态",
+          "result": "停留并提示可重新选择授权",
+          "to": "bind"
+        }
+      ],
+      "exceptions": [
+        {
+          "condition": "授权被拒绝",
+          "feedback": "账号保持待绑定",
+          "recover": "回到授权卡，确认后再绑定",
+          "to": "bind"
+        }
+      ],
+      "process": "授权成功后，将选中的小红书账号绑定到当前获客账号。拒绝授权时保留待绑定状态。",
+      "screen": {
+        "title": "绑定小红书账号",
+        "blocks": [
+          {
+            "kind": "summary",
+            "items": [
+              [
+                "平台",
+                "小红书"
+              ],
+              [
+                "绑定状态",
+                "待绑定"
+              ]
+            ]
+          },
+          {
+            "kind": "fields"
+          }
+        ],
+        "compact": true,
+        "controls": {
+          "decline": "form"
+        }
+      }
+    },
+    {
+      "id": "account",
+      "title": "同步账号资料",
+      "stage": "账号接入",
+      "role": "获客运营",
+      "page": "我的 › 平台账号 › 账号详情",
+      "entry": "已有绑定关系。",
+      "fields": [],
+      "data": [
+        {
+          "label": "昵称 / 平台账号 ID",
+          "where": "资料卡",
+          "source": "最近一次成功同步的账号资料",
+          "example": "山岚整理社 / XHS-DEMO-01"
+        },
+        {
+          "label": "粉丝 / 关注 / 作品",
+          "where": "资料卡",
+          "source": "最近一次账号同步记录",
+          "example": "326 / 42 / 18"
+        },
+        {
+          "label": "同步时间",
+          "where": "资料卡",
+          "source": "本次成功读取快照的本地时刻",
+          "example": "同步后显示"
+        }
+      ],
+      "actions": [
+        {
+          "id": "sync-account",
+          "label": "同步账号数据",
+          "slot": "body",
+          "place": "账号资料卡操作区",
+          "when": "账号已绑定",
+          "reads": "授权账号快照",
+          "writes": "保存昵称、账号 ID、资料计数和同步时间",
+          "result": "资料卡回显本次同步结果",
+          "to": "account"
+        },
+        {
+          "id": "open-desk",
+          "label": "打开获客工作台",
+          "slot": "top",
+          "place": "账号详情右上角",
+          "when": "至少同步成功一次",
+          "reads": "同步回执",
+          "writes": "切换至当前账号的工作台",
+          "result": "可添加主题或查看线索",
+          "to": "desk",
+          "requires": [
+            "sync-account"
+          ]
+        }
+      ],
+      "exceptions": [
+        {
+          "condition": "还未同步",
+          "feedback": "打开工作台按钮不可用",
+          "recover": "先点击同步账号数据",
+          "to": "account"
+        }
+      ],
+      "process": "按已绑定账号取资料并保存同步时间。至少同步成功一次，才可进入该账号的工作台。",
+      "screen": {
+        "title": "账号详情",
+        "blocks": [
+          {
+            "kind": "summary",
+            "items": [
+              [
+                "昵称",
+                "山岚整理社"
+              ],
+              [
+                "平台账号 ID",
+                "XHS-DEMO-01"
+              ],
+              [
+                "最近同步",
+                "12 月 2 日 10:30"
+              ]
+            ],
+            "title": "账号资料"
+          },
+          {
+            "kind": "metrics",
+            "items": [
+              [
+                "粉丝",
+                "326"
+              ],
+              [
+                "关注",
+                "42"
+              ],
+              [
+                "作品",
+                "18"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "desk",
+      "title": "进入获客工作台",
+      "stage": "主题与任务",
+      "role": "获客运营",
+      "page": "首页 › 获客工作台",
+      "entry": "账号资料已同步。",
+      "fields": [],
+      "data": [
+        {
+          "label": "当前账号",
+          "where": "身份卡",
+          "source": "最近一次同步的账号快照",
+          "example": "山岚整理社"
+        },
+        {
+          "label": "主题列表",
+          "where": "工作台主体",
+          "source": "当前账号已保存的主题，按主题 ID 定位",
+          "example": "ZT-001 · 小户型收纳"
+        },
+        {
+          "label": "收藏 / 潜客数",
+          "where": "工作台计数卡",
+          "source": "每个状态按平台与用户 ID 去重",
+          "example": "收藏 1 · 潜客 1"
+        }
+      ],
+      "actions": [
+        {
+          "id": "new-topic",
+          "label": "添加主题",
+          "slot": "top",
+          "place": "工作台右上角",
+          "when": "账号已同步",
+          "reads": "当前账号",
+          "writes": "打开空白主题草稿",
+          "result": "显示主题表单",
+          "to": "topic"
+        },
+        {
+          "id": "open-pool",
+          "label": "客户池",
+          "slot": "body",
+          "place": "工作台功能区",
+          "when": "账号已同步",
+          "reads": "本账号收藏和潜客记录",
+          "writes": "仅切换视图",
+          "result": "进入客户池，可看到空态或历史记录",
+          "to": "pool"
+        },
+        {
+          "id": "topic-details",
+          "label": "打开主题",
+          "slot": "row",
+          "place": "主题列表每行末尾",
+          "when": "已有保存主题",
+          "reads": "所选主题 ID",
+          "writes": "载入该主题及上次确认的词",
+          "result": "可调整搜索词并发起下一轮",
+          "to": "keywords"
+        }
+      ],
+      "exceptions": [
+        {
+          "condition": "尚无主题",
+          "feedback": "主题列表显示空态",
+          "recover": "从工作台添加第一条主题",
+          "to": "topic"
+        }
+      ],
+      "process": "按当前绑定账号加载主题和客户。选已有主题沿用原主题编号，添加主题时打开空白表单。",
+      "screen": {
+        "title": "获客工作台",
+        "blocks": [
+          {
+            "kind": "summary",
+            "items": [
+              [
+                "当前账号",
+                "山岚整理社"
+              ],
+              [
+                "平台",
+                "小红书"
+              ]
+            ]
+          },
+          {
+            "kind": "metrics",
+            "items": [
+              [
+                "已收藏用户",
+                "1 人"
+              ],
+              [
+                "潜在客户",
+                "1 人"
+              ]
+            ]
+          },
+          {
+            "kind": "table",
+            "title": "主题列表",
+            "columns": [
+              {
+                "label": "主题编号"
+              },
+              {
+                "label": "主题标题"
+              },
+              {
+                "label": "平台"
+              },
+              {
+                "label": "当前状态"
+              },
+              {
+                "label": "操作",
+                "actions": [
+                  "topic-details"
+                ]
+              }
+            ],
+            "rows": [
+              [
+                "ZT-001",
+                "小户型收纳",
+                "小红书",
+                "已有采集任务",
+                ""
+              ]
+            ]
+          }
+        ],
+        "body_after": 1
+      }
+    },
+    {
+      "id": "topic",
+      "title": "填写获客主题",
+      "stage": "主题与任务",
+      "role": "获客运营",
+      "page": "获客工作台 › 添加主题",
+      "entry": "在工作台点击添加主题。",
+      "fields": [
+        {
+          "id": "title",
+          "label": "主题标题",
+          "type": "text",
+          "required": true,
+          "rule": "去除首尾空格，最多 60 字",
+          "example": "小户型收纳",
+          "max": 60
+        },
+        {
+          "id": "seeds",
+          "label": "种子关键词",
+          "type": "text",
+          "required": true,
+          "rule": "使用逗号、分号或换行分隔，至少一个有效词",
+          "example": "收纳，衣柜",
+          "max": 180
+        },
+        {
+          "id": "description",
+          "label": "主题描述",
+          "type": "textarea",
+          "required": false,
+          "rule": "写明要了解的需求，最多 300 字",
+          "example": "寻找正在询价或预约上门整理的用户",
+          "max": 300
+        },
+        {
+          "id": "platform",
+          "label": "目标平台",
+          "type": "select",
+          "required": true,
+          "rule": "选择本主题的数据平台",
+          "example": "小红书",
+          "options": [
+            "小红书"
+          ],
+          "default": "小红书"
+        }
+      ],
+      "data": [
+        {
+          "label": "所属主题 / 目标平台",
+          "where": "主题表单",
+          "source": "运营填写并保存的平台与业务主题",
+          "example": "小户型收纳 / 小红书"
+        },
+        {
+          "label": "主题编号",
+          "where": "保存后关键词页",
+          "source": "保存时分配，重开同一主题沿用原编号",
+          "example": "ZT-001"
+        }
+      ],
+      "actions": [
+        {
+          "id": "save-topic",
+          "label": "保存并生成搜索词",
+          "slot": "form",
+          "place": "主题表单底部",
+          "when": "标题、关键词、平台有效",
+          "reads": "表单与当前账号",
+          "writes": "新建主题，按种子词和标题生成不重复的候选词",
+          "result": "回显主题编号及可编辑搜索词",
+          "to": "keywords",
+          "submit": true
+        },
+        {
+          "id": "cancel-topic",
+          "label": "取消新建",
+          "slot": "body",
+          "place": "主题表单次操作区",
+          "when": "正在新建",
+          "reads": "本次草稿",
+          "writes": "丢弃此次草稿，不新增主题",
+          "result": "返回工作台",
+          "to": "desk"
+        }
+      ],
+      "exceptions": [
+        {
+          "condition": "必填为空或只有分隔符",
+          "feedback": "保留草稿，显示字段错误",
+          "recover": "补全输入重新保存",
+          "to": "topic"
+        }
+      ],
+      "process": "保存主题并分配主题编号。根据标题与种子关键词生成候选词，去重后交给运营确认。",
+      "screen": {
+        "title": "添加主题",
+        "blocks": [
+          {
+            "kind": "fields"
+          }
+        ],
+        "controls": {
+          "cancel-topic": "form"
+        }
+      }
+    },
+    {
+      "id": "keywords",
+      "title": "确认搜索关键词",
+      "stage": "主题与任务",
+      "role": "获客运营",
+      "page": "获客工作台 › 主题详情 › 搜索词",
+      "entry": "有已保存主题。",
+      "fields": [
+        {
+          "id": "terms",
+          "label": "搜索关键词",
+          "type": "textarea",
+          "required": true,
+          "rule": "可改写；按逗号、分号或换行分词，去重后至少保留一个",
+          "example": "收纳，衣柜，小户型收纳",
+          "max": 360
+        }
+      ],
+      "data": [
+        {
+          "label": "主题编号 / 标题 / 描述",
+          "where": "主题摘要",
+          "source": "按选中的主题记录回读",
+          "example": "ZT-001 / 小户型收纳 / 寻找预约咨询"
+        },
+        {
+          "label": "候选搜索词",
+          "where": "可编辑输入区",
+          "source": "种子词分词去重，并补入主题标题；提交时保留人工修改",
+          "example": "收纳、衣柜、小户型收纳"
+        }
+      ],
+      "actions": [
+        {
+          "id": "run-search",
+          "label": "开始采集",
+          "slot": "form",
+          "place": "关键词输入框下方",
+          "when": "至少一个有效搜索词",
+          "reads": "已确认搜索词、平台、主题 ID",
+          "writes": "创建任务并冻结本轮词表",
+          "result": "打开任务进度并逐阶段处理",
+          "to": "collect",
+          "submit": true
+        },
+        {
+          "id": "back-desk",
+          "label": "返回工作台",
+          "slot": "top",
+          "place": "主题详情右上角",
+          "when": "已打开主题",
+          "reads": "主题 ID",
+          "writes": "保留已保存主题",
+          "result": "回到主题列表",
+          "to": "desk"
+        }
+      ],
+      "exceptions": [
+        {
+          "condition": "没有可用搜索词",
+          "feedback": "任务不会创建",
+          "recover": "补词后重新开始",
+          "to": "keywords"
+        }
+      ],
+      "process": "由运营确认最终搜索词。开始采集时创建一个任务，将本轮搜索词和平台固化到任务记录。",
+      "screen": {
+        "title": "确认搜索词",
+        "blocks": [
+          {
+            "kind": "summary",
+            "items": [
+              [
+                "主题编号",
+                "ZT-001"
+              ],
+              [
+                "主题标题",
+                "小户型收纳"
+              ],
+              [
+                "主题描述",
+                "寻找预约咨询"
+              ]
+            ]
+          },
+          {
+            "kind": "fields"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collect",
+      "title": "查看采集进度",
+      "stage": "主题与任务",
+      "role": "获客运营",
+      "page": "主题详情 › 采集任务",
+      "entry": "已提交本轮关键词。",
+      "fields": [],
+      "data": [
+        {
+          "label": "任务编号 / 主题",
+          "where": "任务卡",
+          "source": "本轮任务与主题的关联",
+          "example": "RW-001 / ZT-001"
+        },
+        {
+          "label": "阶段 / 完成进度",
+          "where": "原生进度条",
+          "source": "已完成阶段数除以四个任务阶段",
+          "example": "2 / 4 · 50%"
+        },
+        {
+          "label": "笔记 / 评论 / 用户",
+          "where": "进度条下",
+          "source": "已读笔记数、评论 ID 数、按平台与评论者 ID 去重人数",
+          "example": "2 篇 / 0 条 / 0 人"
+        },
+        {
+          "label": "状态 / 可恢复阶段",
+          "where": "任务卡状态区",
+          "source": "保留最后成功阶段，刷新后从断点继续",
+          "example": "暂停 · 已完成 2 段"
+        }
+      ],
+      "actions": [
+        {
+          "id": "view-results",
+          "label": "查看采集结果",
+          "slot": "top",
+          "place": "任务页右上角",
+          "when": "所有阶段已完成",
+          "reads": "当前任务 ID",
+          "writes": "打开本轮结果集",
+          "result": "显示结果统计和笔记行，或零结果",
+          "to": "notes"
+        },
+        {
+          "id": "pause-job",
+          "label": "暂停采集",
+          "slot": "body",
+          "place": "进度卡操作区",
+          "when": "正在采集",
+          "reads": "已完成阶段",
+          "writes": "暂停当前任务并保留断点",
+          "result": "进度停止，显示继续按钮",
+          "to": "collect"
+        },
+        {
+          "id": "continue-job",
+          "label": "继续采集",
+          "slot": "body",
+          "place": "进度卡操作区",
+          "when": "任务已暂停",
+          "reads": "任务 ID 和断点",
+          "writes": "从下一未完成阶段继续",
+          "result": "恢复进度更新",
+          "to": "collect"
+        },
+        {
+          "id": "retry-job",
+          "label": "重试失败阶段",
+          "slot": "body",
+          "place": "进度卡操作区",
+          "when": "状态为超时",
+          "reads": "原任务及断点",
+          "writes": "重试未完成阶段，不重复写入已读记录",
+          "result": "原任务恢复运行",
+          "to": "collect"
+        },
+        {
+          "id": "stop-job",
+          "label": "取消本轮任务",
+          "slot": "body",
+          "place": "进度卡操作区",
+          "when": "任务尚未结束",
+          "reads": "任务和搜索词",
+          "writes": "终止此次任务，保留主题与词",
+          "result": "回到搜索词页",
+          "to": "keywords"
+        }
+      ],
+      "exceptions": [
+        {
+          "condition": "中途刷新或超时",
+          "feedback": "进度及已处理的对象仍可回读",
+          "recover": "从断点继续或重试",
+          "to": "collect"
+        },
+        {
+          "condition": "取消采集",
+          "feedback": "主题以及已确认词仍在",
+          "recover": "可修改搜索词后再发任务",
+          "to": "keywords"
+        }
+      ],
+      "process": "搜索笔记 → 获取帖子与原帖链接 → 获取评论及评论者 → 识别意向。每完成一段就更新进度并记录断点。",
+      "screen": {
+        "title": "采集任务",
+        "blocks": [
+          {
+            "kind": "summary",
+            "items": [
+              [
+                "任务编号",
+                "RW-001"
+              ],
+              [
+                "所属主题",
+                "ZT-001 · 小户型收纳"
+              ],
+              [
+                "任务状态",
+                "已暂停"
+              ]
+            ]
+          },
+          {
+            "kind": "progress",
+            "title": "采集进度",
+            "stage": "已完成 2 段，下一段获取评论及评论者",
+            "value": 2,
+            "max": 4
+          },
+          {
+            "kind": "metrics",
+            "items": [
+              [
+                "已读笔记",
+                "2 篇"
+              ],
+              [
+                "已读评论",
+                "0 条"
+              ],
+              [
+                "去重用户",
+                "0 人"
+              ]
+            ]
+          }
+        ],
+        "body_after": 1,
+        "inactive": [
+          "view-results",
+          "pause-job",
+          "retry-job"
+        ]
+      }
+    },
+    {
+      "id": "notes",
+      "title": "查看笔记结果",
+      "stage": "结果研判",
+      "role": "获客运营",
+      "page": "获客工作台 › 任务结果 › 笔记",
+      "entry": "本轮任务已完成。",
+      "fields": [],
+      "data": [
+        {
+          "label": "任务统计",
+          "where": "结果顶部",
+          "source": "本任务去重笔记、评论、评论者、意向评论和高意向用户各有口径",
+          "example": "2 篇 / 4 条 / 3 人"
+        },
+        {
+          "label": "平台 / 笔记分类 / 标题",
+          "where": "笔记列表",
+          "source": "命中任务关键词的笔记；一行一篇，按笔记 ID 去重",
+          "example": "小红书 / 家居收纳 / 衣柜收纳怎么做"
+        },
+        {
+          "label": "作者 ID / 原帖链接 / 评论数",
+          "where": "笔记列表",
+          "source": "作者 ID 来自笔记，原帖链接和评论数取自本轮记录",
+          "example": "作者 A-101 · 原帖链接 · 2 条"
+        }
+      ],
+      "actions": [
+        {
+          "id": "view-source",
+          "label": "原帖链接",
+          "slot": "row",
+          "place": "笔记行的原帖列",
+          "when": "笔记记录包含有效原帖地址",
+          "reads": "笔记 ID、原帖地址",
+          "writes": "保留当前列表位置",
+          "result": "打开同一篇笔记的原帖",
+          "to": "notes"
+        },
+        {
+          "id": "view-comments",
+          "label": "查看评论",
+          "slot": "row",
+          "place": "各笔记行末",
+          "when": "有笔记结果",
+          "reads": "所选笔记与本轮评论",
+          "writes": "切换至该笔记的评论明细",
+          "result": "显示作者头像、ID、原话与意向",
+          "to": "comments"
+        },
+        {
+          "id": "revise-terms",
+          "label": "调整搜索词",
+          "slot": "top",
+          "place": "结果页右上角",
+          "when": "已完成本轮任务",
+          "reads": "当前主题词表",
+          "writes": "回到原主题",
+          "result": "可编辑并重新采集",
+          "to": "keywords"
+        }
+      ],
+      "exceptions": [
+        {
+          "condition": "零笔记",
+          "feedback": "各项统计为零，列表显示空态",
+          "recover": "调整关键词后重新采集",
+          "to": "keywords"
+        }
+      ],
+      "process": "按任务编号加载结果。一篇笔记一行，评论按评论 ID 统计，评论者按平台与用户 ID 去重。",
+      "screen": {
+        "title": "笔记采集结果",
+        "blocks": [
+          {
+            "kind": "summary",
+            "items": [
+              [
+                "任务",
+                "RW-001"
+              ],
+              [
+                "平台",
+                "小红书"
+              ],
+              [
+                "主题",
+                "ZT-001 · 小户型收纳"
+              ]
+            ]
+          },
+          {
+            "kind": "metrics",
+            "items": [
+              [
+                "笔记",
+                "2 篇"
+              ],
+              [
+                "评论",
+                "4 条"
+              ],
+              [
+                "评论者",
+                "3 人"
+              ],
+              [
+                "意向评论",
+                "2 条"
+              ]
+            ]
+          },
+          {
+            "kind": "table",
+            "title": "笔记列表示例",
+            "columns": [
+              {
+                "label": "笔记标题 / ID"
+              },
+              {
+                "label": "平台"
+              },
+              {
+                "label": "分类"
+              },
+              {
+                "label": "作者 ID"
+              },
+              {
+                "label": "评论数"
+              },
+              {
+                "label": "原帖",
+                "actions": [
+                  "view-source"
+                ]
+              },
+              {
+                "label": "操作",
+                "actions": [
+                  "view-comments"
+                ]
+              }
+            ],
+            "rows": [
+              [
+                "衣柜收纳怎么做\nN-101",
+                "小红书",
+                "家居收纳",
+                "A-101",
+                "2",
+                "",
+                ""
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comments",
+      "title": "研判评论与用户",
+      "stage": "结果研判",
+      "role": "获客运营",
+      "page": "任务结果 › 笔记 › 评论明细",
+      "entry": "从一篇笔记进入评论。",
+      "fields": [],
+      "data": [
+        {
+          "label": "头像 / 昵称 / 用户 ID",
+          "where": "每条评论左侧",
+          "source": "图形头像为虚构评论用户；按平台与用户 ID 标识",
+          "example": "小禾 / U-201"
+        },
+        {
+          "label": "评论原话 / 评论 ID",
+          "where": "评论正文栏",
+          "source": "一条评论一行，关联笔记和任务",
+          "example": "C-101 · 上门整理多少钱？"
+        },
+        {
+          "label": "评论类别 / 是否有意向 / 依据",
+          "where": "意向栏",
+          "source": "本地词规则给出询价、预约、一般咨询或待复核等类别；列出命中的原话",
+          "example": "询价 / 有意向 / 多少钱"
+        },
+        {
+          "label": "收藏 / 潜客状态",
+          "where": "行内操作区",
+          "source": "按平台与用户 ID 回读；同人多条评论共享客户状态",
+          "example": "已收藏 / 已标记"
+        }
+      ],
+      "actions": [
+        {
+          "id": "save-user",
+          "label": "收藏用户",
+          "slot": "row",
+          "place": "每条评论操作区",
+          "when": "选中评论者",
+          "reads": "平台、用户 ID、评论与笔记",
+          "writes": "以平台和用户为键收藏，保留评论出处",
+          "result": "显示已收藏，重复操作不增加人数",
+          "to": "comments"
+        },
+        {
+          "id": "mark-lead",
+          "label": "标记为潜在客户",
+          "slot": "row",
+          "place": "每条评论操作区",
+          "when": "运营已判断该评论者值得跟进",
+          "reads": "用户 ID、当前评论、意向依据、主题",
+          "writes": "创建或更新同一潜客并关联本条评论凭证",
+          "result": "行内显示已标记，可在客户池回读",
+          "to": "comments"
+        },
+        {
+          "id": "to-pool",
+          "label": "查看客户池",
+          "slot": "top",
+          "place": "评论页右上角",
+          "when": "已打开评论页",
+          "reads": "当前账号的记录",
+          "writes": "切换到客户池",
+          "result": "按用户查看收藏、潜客与评论证据",
+          "to": "pool"
+        },
+        {
+          "id": "back-results",
+          "label": "返回笔记结果",
+          "slot": "body",
+          "place": "评论列表下方",
+          "when": "已打开评论",
+          "reads": "当前任务 ID",
+          "writes": "保留已标记记录",
+          "result": "回到同一批笔记",
+          "to": "notes"
+        }
+      ],
+      "exceptions": [
+        {
+          "condition": "同一用户在两篇笔记留言",
+          "feedback": "保留两条评论及各自原帖",
+          "recover": "按平台与用户 ID 合并为同一客户，保留两处证据",
+          "to": "pool"
+        }
+      ],
+      "process": "给每条评论标注类别、意向和依据。运营决定是否收藏或标记潜客。同一平台用户的多条评论分别保留来源。",
+      "screen": {
+        "title": "评论明细",
+        "blocks": [
+          {
+            "kind": "summary",
+            "items": [
+              [
+                "笔记",
+                "衣柜收纳怎么做 · N-101"
+              ],
+              [
+                "采集任务",
+                "RW-001"
+              ]
+            ]
+          },
+          {
+            "kind": "table",
+            "title": "评论列表",
+            "columns": [
+              {
+                "label": "评论者 / ID",
+                "avatar": true
+              },
+              {
+                "label": "评论原文 / ID"
+              },
+              {
+                "label": "类别 / 意向"
+              },
+              {
+                "label": "判定依据"
+              },
+              {
+                "label": "客户状态"
+              },
+              {
+                "label": "操作",
+                "actions": [
+                  "save-user",
+                  "mark-lead"
+                ]
+              }
+            ],
+            "rows": [
+              [
+                "小禾\nU-201",
+                "上门整理多少钱？\nC-101",
+                "询价 · 有意向",
+                "多少钱",
+                "待标记",
+                ""
+              ],
+              [
+                "阿晴\nU-202",
+                "这个收纳盒颜色好看。\nC-102",
+                "讨论 · 无意向",
+                "表达喜好",
+                "未收藏",
+                ""
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pool",
+      "title": "回读客户池",
+      "stage": "客户跟进",
+      "role": "获客运营 / 线索跟进人",
+      "page": "获客工作台 › 客户池",
+      "entry": "从工作台或评论明细进入。",
+      "fields": [],
+      "data": [
+        {
+          "label": "用户 / 平台 / 客户状态",
+          "where": "客户表",
+          "source": "每个账号内按平台和用户 ID 唯一；收藏与潜客可同时成立",
+          "example": "小红书 / U-201 / 已收藏、潜在客户"
+        },
+        {
+          "label": "来源主题、笔记、评论",
+          "where": "每行证据栏",
+          "source": "按主题与评论聚合标记出处；显示评论原话和意向依据",
+          "example": "ZT-001 / N-101 / C-101"
+        },
+        {
+          "label": "负责人 / 跟进状态",
+          "where": "客户表",
+          "source": "最新保存的本地跟进记录",
+          "example": "运营员 / 已跟进"
+        }
+      ],
+      "actions": [
+        {
+          "id": "open-follow",
+          "label": "记录跟进",
+          "slot": "row",
+          "place": "潜客行末",
+          "when": "该用户已标记潜客",
+          "reads": "这条客户记录与当前负责人",
+          "writes": "选中用户进入跟进表单",
+          "result": "显示来源、负责人和跟进结果字段",
+          "to": "follow"
+        },
+        {
+          "id": "return-desk",
+          "label": "返回获客工作台",
+          "slot": "top",
+          "place": "客户池右上角",
+          "when": "已打开客户池",
+          "reads": "现有客户记录",
+          "writes": "仅切换页面",
+          "result": "可重新打开客户池复核",
+          "to": "desk"
+        }
+      ],
+      "exceptions": [
+        {
+          "condition": "客户池为空",
+          "feedback": "明确显示尚无客户记录",
+          "recover": "回到工作台打开主题，完成采集并处理评论",
+          "to": "desk"
+        }
+      ],
+      "terminal": true,
+      "receipt": "客户池能按平台与用户 ID 找到收藏或潜客，点开的记录能定位到当时的主题、笔记和评论。",
+      "receiptRequiresAny": [
+        "save-user",
+        "mark-lead"
+      ],
+      "process": "按平台与用户 ID 合并客户记录，收藏和潜客状态分别保留。来源可追溯到主题、笔记和评论。",
+      "screen": {
+        "title": "客户池",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              [
+                "已收藏用户",
+                "1 人"
+              ],
+              [
+                "潜在客户",
+                "1 人"
+              ],
+              [
+                "已跟进",
+                "1 人"
+              ]
+            ]
+          },
+          {
+            "kind": "table",
+            "title": "客户列表",
+            "columns": [
+              {
+                "label": "客户 / ID",
+                "avatar": true
+              },
+              {
+                "label": "平台"
+              },
+              {
+                "label": "客户状态"
+              },
+              {
+                "label": "来源主题 / 笔记 / 评论"
+              },
+              {
+                "label": "负责人 / 跟进状态"
+              },
+              {
+                "label": "操作",
+                "actions": [
+                  "open-follow"
+                ]
+              }
+            ],
+            "rows": [
+              [
+                "小禾\nU-201",
+                "小红书",
+                "已收藏 · 潜在客户",
+                "ZT-001 / N-101 / C-101",
+                "运营员 · 已跟进",
+                ""
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "follow",
+      "title": "记录跟进结果",
+      "stage": "客户跟进",
+      "role": "线索跟进人",
+      "page": "客户池 › 潜客详情 › 跟进记录",
+      "entry": "在潜客行点击记录跟进。",
+      "fields": [
+        {
+          "id": "owner",
+          "label": "跟进人",
+          "type": "text",
+          "required": true,
+          "rule": "填写实际经办人",
+          "example": "运营员",
+          "max": 30
+        },
+        {
+          "id": "status",
+          "label": "跟进状态",
+          "type": "select",
+          "required": true,
+          "rule": "选择本次处理结果",
+          "example": "已跟进",
+          "options": [
+            "待沟通",
+            "已跟进",
+            "已结束"
+          ],
+          "default": "已跟进"
+        },
+        {
+          "id": "memo",
+          "label": "跟进记录",
+          "type": "textarea",
+          "required": true,
+          "rule": "填写处理事项，最多 200 字",
+          "example": "已记录用户询价需求，准备整理服务说明",
+          "max": 200
+        }
+      ],
+      "data": [
+        {
+          "label": "选中用户 / 来源依据",
+          "where": "详情卡",
+          "source": "从客户池带入的稳定用户 ID 和评论",
+          "example": "U-201 / C-101"
+        },
+        {
+          "label": "跟进记录",
+          "where": "客户详情",
+          "source": "写入当前客户的跟进记录",
+          "example": "已跟进 · 已记录询价需求"
+        }
+      ],
+      "actions": [
+        {
+          "id": "save-follow",
+          "label": "保存跟进记录",
+          "slot": "form",
+          "place": "跟进表单底部",
+          "when": "跟进人与记录非空",
+          "reads": "选中用户、经办人、状态、内容",
+          "writes": "追加跟进记录，更新该用户的最新状态",
+          "result": "客户池回显跟进人和结果",
+          "to": "pool",
+          "submit": true
+        },
+        {
+          "id": "cancel-follow",
+          "label": "返回客户池",
+          "slot": "top",
+          "place": "跟进页右上角",
+          "when": "已打开表单",
+          "reads": "已保存客户记录",
+          "writes": "放弃此次未保存的修改",
+          "result": "返回原客户池",
+          "to": "pool"
+        }
+      ],
+      "exceptions": [
+        {
+          "condition": "跟进记录为空",
+          "feedback": "不保存状态变更",
+          "recover": "补填处理结果后保存",
+          "to": "follow"
+        }
+      ],
+      "process": "把跟进写入当前潜客的历史记录，更新列表中的最新状态和负责人。取消时保留原记录。",
+      "screen": {
+        "title": "记录客户跟进",
+        "blocks": [
+          {
+            "kind": "summary",
+            "items": [
+              [
+                "潜客",
+                "小禾 · U-201"
+              ],
+              [
+                "来源",
+                "N-101 / C-101"
+              ],
+              [
+                "最近记录",
+                "已记录询价需求"
+              ]
+            ]
+          },
+          {
+            "kind": "fields"
+          }
+        ]
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "title": "首次建立获客主题",
+      "entry": "login",
+      "prerequisite": "运营首次登录，绑定账号后选择一个具体主题。",
+      "actions": [
+        "sign-in",
+        "bind-account",
+        "sync-account",
+        "open-desk",
+        "new-topic",
+        "save-topic",
+        "run-search",
+        "view-results",
+        "view-comments",
+        "save-user",
+        "mark-lead",
+        "to-pool"
+      ],
+      "receipt": "能在客户池找到所选用户及其评论原话。"
+    },
+    {
+      "title": "沿用主题并处理采集超时",
+      "entry": "desk",
+      "prerequisite": "工作台中已有主题，本轮采集中出现读取超时。",
+      "actions": [
+        "topic-details",
+        "run-search",
+        "retry-job",
+        "view-results",
+        "view-comments",
+        "mark-lead",
+        "to-pool"
+      ],
+      "receipt": "沿用同一任务断点，所得潜客关联本轮评论。"
+    },
+    {
+      "title": "跟进已有潜客",
+      "entry": "desk",
+      "prerequisite": "客户池中至少有一位已标记的潜在客户。",
+      "actions": [
+        "open-pool",
+        "open-follow",
+        "save-follow"
+      ],
+      "receipt": "回到原客户行，能看到跟进人、结果和处理内容。"
+    }
+  ]
+}

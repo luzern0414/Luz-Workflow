@@ -1,0 +1,47 @@
+// State invariants for the shared offline manufacturing / receivables simulation.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const root=path.resolve(__dirname,'..');
+const data=JSON.parse(fs.readFileSync(path.join(root,'references/workflows.json'),'utf8'));
+const local=new Map(),session=new Map();
+const storage=map=>({getItem:key=>map.get(key)||null,setItem:(key,value)=>map.set(key,value)});
+function boot(){
+ const ctx=vm.createContext({localStorage:storage(local),sessionStorage:storage(session),Intl,Date});
+ vm.runInContext(fs.readFileSync(path.join(root,'assets/training.js'),'utf8'),ctx);
+ return ctx.createWorkflowTraining(data,String,()=>'',()=>{}).guide;
+}
+let api=boot();api.reset();
+const snap=()=>api.snapshot();
+const commit=(key,fields={},lot)=>{const result=api.commit(key,fields,lot,snap().run.revision);assert.equal(result.ok,true,result.error);return result;};
+const reject=(key,fields={},lot)=>{const before=JSON.stringify(snap().run),result=api.commit(key,fields,lot,snap().run.revision);assert.equal(result.ok,false,key+' should be rejected');assert.equal(JSON.stringify(snap().run),before);};
+reject('release');reject('report',{qty:1,minutes:15});reject('archive');reject('invoice');
+commit('approve',{customer:'中文示例客户',delivery:'2026-11-30',address:'示例地址',unit_price:'4200.01'});
+reject('approve');commit('release');commit('dispatch',{station:'二号装配工位',operator:'操作员甲'});commit('request');
+reject('issue',{confirmedQty:4});commit('issue',{confirmedQty:5});commit('sign',{confirmedQty:5});commit('start');
+commit('first-hold',{note:'外观不合格',inspector:'质检甲'});reject('report',{qty:1,minutes:15});
+commit('first-hold',{note:'复检仍不合格',inspector:'质检甲'});commit('first-pass',{note:'整改后复检合格'});
+reject('report',{qty:6,minutes:15});reject('report',{qty:1.5,minutes:15});reject('report',{qty:2,minutes:0});
+let revision=snap().run.revision;
+commit('report',{qty:2,minutes:30});
+assert.equal(api.commit('report',{qty:2,minutes:30},undefined,revision).ok,false,'stale duplicate submission');
+commit('finish',{qty:2});reject('receive',{},1);commit('final-hold',{note:'包装破损'},1);reject('receive',{},1);commit('final-pass',{note:'换包装后复检合格'},1);
+reject('receive',{confirmedQty:1},1);commit('receive',{confirmedQty:2},1);reject('ship',{qty:1});commit('shelve',{location:'成品库-01'},1);
+reject('ship',{qty:3});commit('ship',{qty:1,carrier:'物流甲',tracking:'A001'});reject('acknowledge',{qty:2,receiver:'客户甲'});commit('acknowledge',{qty:1,receiver:'客户甲'});
+commit('ship',{qty:1,carrier:'物流甲',tracking:'A002'});commit('acknowledge',{qty:1,receiver:'客户甲'});
+reject('close');reject('invoice');reject('archive');
+api.draft('report',{qty:'3',minutes:'45'});api=boot();
+assert.equal(snap().run.drafts.report.qty,'3');assert.equal(snap().metrics.acknowledged,2);
+commit('report',{qty:3,minutes:45});commit('finish',{qty:3});commit('final-pass',{},2);commit('receive',{confirmedQty:3},2);commit('shelve',{location:'成品库-02'},2);commit('ship',{qty:3});commit('acknowledge',{qty:3,receiver:'客户乙'});
+assert.equal(snap().metrics.produced,5);assert.equal(snap().metrics.stored,5);assert.equal(snap().metrics.shipped,5);assert.equal(snap().metrics.acknowledged,5);
+commit('close');commit('invoice');assert.equal(snap().run.invoice.amountCents,2100005);
+reject('pay',{amount:'21000.06',bank_reference:'BANK1'});reject('pay',{amount:'0',bank_reference:'BANK1'});reject('pay',{amount:'1.001',bank_reference:'BANK1'});
+commit('pay',{amount:'10000',bank_reference:'BANK1'});reject('pay',{amount:'100',bank_reference:' BANK1 '});reject('archive');
+commit('pay',{amount:'11000.05',bank_reference:'BANK2'});commit('archive',{keeper:'档案员甲'});reject('ship',{qty:1});reject('report',{qty:1,minutes:10});reject('archive');
+assert.equal(snap().metrics.outstandingCents,0);assert.equal(snap().run.inspectionHistory.filter(h=>h.result==='hold').length,3);
+const docs=api.documents();assert.equal(docs.find(d=>d.key==='invoice').status,'已结清');assert.equal(docs.find(d=>d.key==='archive').status,'已归档');
+assert.ok(docs.find(d=>d.key==='sales').fields.some(f=>f[1]==='中文示例客户'));
+assert.ok(docs.find(d=>d.key==='work').fields.some(f=>f[1]==='二号装配工位'));
+const exported=api.export();assert.equal(exported.run.payments.length,2);assert.equal(exported.run.deliveries.length,3);assert.equal(exported.metrics.paidCents,2100005);
+console.log(JSON.stringify({status:'passed',scenario:'partial-manufacturing-delivery-payment-archive',events:exported.run.journal.length,quantity:5,paidCents:2100005,inspections:exported.run.inspectionHistory.length,checks:['upstream-guards','quality-hold-recheck-history','partial-lots','partial-delivery','integer-quantity','integer-cents','duplicate-payment','stale-submit','persistence','shared-records','archive-freeze']},null,2));

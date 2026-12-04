@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "id": "equipment-repair-demo",
+  "title": "设备报修业务动线",
+  "goal": "一台设备从发现故障到工单结案，由报修人、调度员、维修人和验收人沿同一张单据交接。",
+  "receipt": "验收通过后，结案凭证能同时回读设备、维修人、维修结果和验收意见。",
+  "ticketPrefix": "BX",
+  "start": "report",
+  "route": [
+    "report",
+    "assign",
+    "work",
+    "review",
+    "closed"
+  ],
+  "steps": [
+    {
+      "id": "report",
+      "title": "登记设备故障",
+      "stage": "提报与派工",
+      "role": "报修人",
+      "page": "设备台账 › 扫码报修",
+      "entry": "发现故障，知道设备编号。",
+      "fields": [
+        {
+          "id": "asset",
+          "label": "设备编号",
+          "type": "text",
+          "required": true,
+          "rule": "请输入台账上的编号",
+          "example": "EQ-07",
+          "max": 20
+        },
+        {
+          "id": "fault",
+          "label": "故障描述",
+          "type": "textarea",
+          "required": true,
+          "rule": "描述可观察现象",
+          "example": "输送带启动后停转",
+          "max": 200
+        }
+      ],
+      "data": [
+        {
+          "label": "设备编号",
+          "where": "工单摘要",
+          "source": "报修人输入",
+          "example": "EQ-07",
+          "ref": "report.asset"
+        },
+        {
+          "label": "可观察现象",
+          "where": "故障详情",
+          "source": "原始报修描述",
+          "example": "输送带启动后停转",
+          "ref": "report.fault"
+        }
+      ],
+      "actions": [
+        {
+          "id": "send-report",
+          "label": "提交报修",
+          "slot": "form",
+          "place": "报修表单底部",
+          "when": "编号与描述齐全",
+          "reads": "设备编号、故障描述",
+          "writes": "生成此单的报修记录",
+          "result": "调度员收到待派工记录",
+          "to": "assign",
+          "submit": true
+        }
+      ],
+      "exceptions": [
+        {
+          "condition": "缺少设备编号",
+          "feedback": "不能提交，保留描述",
+          "recover": "核对设备铭牌后补填",
+          "to": "report"
+        }
+      ],
+      "process": "将设备编号和故障描述记到同一新工单，提交后把工单送入待派工列表。"
+    },
+    {
+      "id": "assign",
+      "title": "派给维修人",
+      "stage": "提报与派工",
+      "role": "调度员",
+      "page": "维修工作台 › 待派工 › 当前工单",
+      "entry": "已提交报修。",
+      "fields": [
+        {
+          "id": "tech",
+          "label": "维修人",
+          "type": "text",
+          "required": true,
+          "rule": "填写本单接手人",
+          "example": "周师傅",
+          "max": 30
+        }
+      ],
+      "data": [
+        {
+          "label": "设备编号",
+          "where": "派工卡",
+          "source": "从原报修单带入",
+          "example": "EQ-07",
+          "ref": "report.asset"
+        },
+        {
+          "label": "故障描述",
+          "where": "派工卡",
+          "source": "从原报修单带入",
+          "example": "输送带启动后停转",
+          "ref": "report.fault"
+        }
+      ],
+      "actions": [
+        {
+          "id": "dispatch",
+          "label": "确认派工",
+          "slot": "form",
+          "place": "派工单底部",
+          "when": "已指定维修人",
+          "reads": "当前工单及维修人",
+          "writes": "记录本单接手人",
+          "result": "维修人看到工单、故障与负责人",
+          "to": "work",
+          "submit": true
+        }
+      ],
+      "exceptions": [],
+      "process": "在原报修工单上记录维修人。维修人凭同一工单查看设备和故障。"
+    },
+    {
+      "id": "work",
+      "title": "登记维修结果",
+      "stage": "处理与验收",
+      "role": "维修人",
+      "page": "我的工单 › 维修处理",
+      "entry": "调度员已派工，或验收人退回。",
+      "fields": [
+        {
+          "id": "result",
+          "label": "维修结果",
+          "type": "textarea",
+          "required": true,
+          "rule": "写明处置与试机结果",
+          "example": "更换光电开关后试机通过",
+          "max": 200
+        }
+      ],
+      "data": [
+        {
+          "label": "维修人",
+          "where": "工单摘要",
+          "source": "派工单",
+          "example": "周师傅",
+          "ref": "assign.tech"
+        },
+        {
+          "label": "故障描述",
+          "where": "工单摘要",
+          "source": "报修单",
+          "example": "输送带启动后停转",
+          "ref": "report.fault"
+        },
+        {
+          "label": "上次验收意见",
+          "where": "维修卡",
+          "source": "验收退回时保留的意见",
+          "example": "空载正常，负载时仍停转",
+          "ref": "review.opinion"
+        }
+      ],
+      "actions": [
+        {
+          "id": "request-review",
+          "label": "提交验收",
+          "slot": "form",
+          "place": "维修表单底部",
+          "when": "已填写本次处理结果",
+          "reads": "同一工单、维修结果",
+          "writes": "记录本轮维修并转待验收",
+          "result": "验收人能回读试机结果",
+          "to": "review",
+          "submit": true
+        }
+      ],
+      "exceptions": [],
+      "process": "在同一工单记录本次维修和试机结果。返修时保留上轮验收意见，提交后交回验收人。"
+    },
+    {
+      "id": "review",
+      "title": "验收或退回",
+      "stage": "处理与验收",
+      "role": "设备验收人",
+      "page": "维修工作台 › 待验收 › 当前工单",
+      "entry": "维修人提交了本轮结果。",
+      "fields": [
+        {
+          "id": "opinion",
+          "label": "验收意见",
+          "type": "textarea",
+          "required": true,
+          "rule": "填写通过依据或返修原因",
+          "example": "已带载试机，运行正常",
+          "max": 200
+        }
+      ],
+      "data": [
+        {
+          "label": "原设备编号",
+          "where": "验收摘要",
+          "source": "提报工单",
+          "example": "EQ-07",
+          "ref": "report.asset"
+        },
+        {
+          "label": "当前维修结果",
+          "where": "验收摘要",
+          "source": "最近一次维修提交",
+          "example": "更换光电开关后试机通过",
+          "ref": "work.result"
+        }
+      ],
+      "actions": [
+        {
+          "id": "accept",
+          "label": "验收通过",
+          "slot": "form",
+          "place": "验收意见下方",
+          "when": "设备验收人确认恢复",
+          "reads": "试机结果与验收意见",
+          "writes": "记录通过意见并关闭当前工单",
+          "result": "显示结案回执",
+          "to": "closed",
+          "submit": true
+        },
+        {
+          "id": "reject",
+          "label": "退回返修",
+          "slot": "form",
+          "place": "验收意见旁的次按钮",
+          "when": "设备仍有故障，已写原因",
+          "reads": "试机结果与返修原因",
+          "writes": "保留工单、设备与责任人，退回同一单",
+          "result": "维修人看到意见并重新提交",
+          "to": "work",
+          "submit": true
+        }
+      ],
+      "exceptions": [
+        {
+          "condition": "负载试机未通过",
+          "feedback": "工单退回维修",
+          "recover": "写明原因，维修人沿原工单返修",
+          "to": "work"
+        }
+      ],
+      "process": "按本轮试机结果决定通过或退回。退回时保存原因，原工单交回维修人。"
+    },
+    {
+      "id": "closed",
+      "title": "回读结案凭证",
+      "stage": "处理与验收",
+      "role": "报修人 / 设备验收人",
+      "page": "设备台账 › 已结案工单",
+      "entry": "验收已通过。",
+      "fields": [],
+      "data": [
+        {
+          "label": "设备编号",
+          "where": "结案凭证",
+          "source": "原始报修",
+          "example": "EQ-07",
+          "ref": "report.asset"
+        },
+        {
+          "label": "维修人",
+          "where": "结案凭证",
+          "source": "派工记录",
+          "example": "周师傅",
+          "ref": "assign.tech"
+        },
+        {
+          "label": "维修结果",
+          "where": "结案凭证",
+          "source": "最后一轮维修结果",
+          "example": "带载试机通过",
+          "ref": "work.result"
+        },
+        {
+          "label": "验收意见",
+          "where": "结案凭证",
+          "source": "最后一轮验收原话",
+          "example": "已带载试机，运行正常",
+          "ref": "review.opinion"
+        }
+      ],
+      "actions": [],
+      "exceptions": [],
+      "terminal": true,
+      "receipt": "同一工单回读原设备、维修人、最后一轮维修结果和验收意见，操作记录保留返修轮次。",
+      "process": "从结案工单回读设备、维修人、最后一次维修结果和验收意见。"
+    }
+  ],
+  "scenarios": [
+    {
+      "title": "验收退回后结案",
+      "entry": "report",
+      "prerequisite": "报修后首轮试机未通过，维修人接手同一工单返修。",
+      "actions": [
+        "send-report",
+        "dispatch",
+        "request-review",
+        "reject",
+        "request-review",
+        "accept"
+      ],
+      "receipt": "结案凭证回读最后一次试机结果，操作记录保留上次退回意见。"
+    }
+  ]
+}

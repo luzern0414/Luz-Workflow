@@ -1,0 +1,34 @@
+[
+  {
+    "name": "luz-design-templates",
+    "version": "f0b96c1aa693a548db1f3a644eaa50c85e752792b18798c87d7c9fee9d328bc6",
+    "source": "D:\\Codes\\Luz-Design",
+    "license": "assets/luz-design-LICENSE.txt",
+    "usage": "已有 Luz .drop 控件适配；本次统一共享布局、工具条、下拉首尾和可视边界、同源 SVG、浅底图形头像。ERPNext/Frappe 原字段和记录链接继续通过 erp-form-manifest 追溯。 本次复用填写页、持续错误、下拉和处理记录，业务流转由 workspace-flows.js 实现。",
+    "files": {
+      "assets/controls.js": "70efe6edc64193e681f9f0493f388080411076e50b154036c3993a80aa2f9049",
+      "assets/workspace-shell.html": "5c02ffda743e2af4bb058b44e40ae110993cc49b1367306324c6ba5ae3b918df",
+      "assets/workspace.css": "7576a0ddaa588508c31ac74380b23c176afd6c41caf044692af32c4eb2bd9125",
+      "assets/workspace-avatar.svg": "e3117945f00cce2eae575077608f20eafc259bb2f26cf86f537e50e1a7459923",
+      "assets/luz-design-LICENSE.txt": "bf84ac619bf18cae2f0dc914cb4f306aa4c5b7d9fd65b57fdd143d87f9f98f92"
+    },
+    "upstream_files": {
+      "kit/ui.js": "8cbb38e8bca43861d5e724b393520ed865a20c0a1cfffc27a560fa7dd49ba24f",
+      "LICENSE": "bf84ac619bf18cae2f0dc914cb4f306aa4c5b7d9fd65b57fdd143d87f9f98f92",
+      "references/template-registry.json": "f0b96c1aa693a548db1f3a644eaa50c85e752792b18798c87d7c9fee9d328bc6",
+      "references/design/standard-palettes.json": "316432bcbc4b6a9eef04e0c4f66ddae6627e648001cfaa229a0c74feb09f3ab5"
+    }
+  },
+  {
+    "name": "tabler-icons",
+    "version": "3.52.0",
+    "source": "https://github.com/tabler/tabler-icons",
+    "license": "assets/third-party/tabler/LICENSE.txt",
+    "usage": "92 个图标使用角色，74 个不同原始 SVG；系统标签、业务菜单、指标、搜索、排序、开合及分页；24px 原始栅格与笔画保持，运行时按 16/20px 显示。",
+    "files": {
+      "assets/workspace-icons.json": "9fc3a398b0be7dcc13c48a7a7a4f58fcf4801d67f4f59c0a0f26d95d2e60b228",
+      "assets/third-party/tabler/LICENSE.txt": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
+    },
+    "upstream_catalog_sha256": "f05427a29c7b53272a981d93412b3c168441ba1bd88676430a7872d5900c47db"
+  }
+]

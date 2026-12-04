@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "product": "ERPNext",
+  "commit": "e00581586c35213a2d9efa8f0ad1acc9c5d6b85e",
+  "forms": {
+    "sales_order": {
+      "doctype": "Sales Order",
+      "label": "销售订单",
+      "path": "assets/third-party/erpnext/doctypes/sales_order.json",
+      "sha256": "e85b7104c7b52eb031b6e96fd8cf7ddfeb57d53a5ff9e81bb91aabf2197d96b5",
+      "source_path": "erpnext/selling/doctype/sales_order/sales_order.json",
+      "labels": {
+        "customer": "客户名称",
+        "company": "公司",
+        "transaction_date": "订单日期",
+        "delivery_date": "约定交期",
+        "po_no": "客户采购单",
+        "currency": "币种",
+        "shipping_address": "收货地址",
+        "items": "商品明细",
+        "total": "订单金额"
+      },
+      "field_order": [
+        "company",
+        "customer",
+        "transaction_date",
+        "delivery_date",
+        "currency",
+        "items",
+        "total",
+        "shipping_address",
+        "po_no"
+      ]
+    },
+    "sales_order_item": {
+      "doctype": "Sales Order Item",
+      "label": "订单商品",
+      "path": "assets/third-party/erpnext/doctypes/sales_order_item.json",
+      "sha256": "8e359d8521b28deca698594642133c3893b71373b77e8c5c2a60890c01e026b1",
+      "source_path": "erpnext/selling/doctype/sales_order_item/sales_order_item.json",
+      "labels": {
+        "item_code": "商品编码",
+        "item_name": "商品名称",
+        "qty": "数量",
+        "uom": "单位",
+        "rate": "单价",
+        "amount": "金额",
+        "delivery_date": "交期"
+      },
+      "field_order": [
+        "item_code",
+        "delivery_date",
+        "item_name",
+        "qty",
+        "uom",
+        "rate",
+        "amount"
+      ]
+    },
+    "production_plan": {
+      "doctype": "Production Plan",
+      "label": "生产计划",
+      "path": "assets/third-party/erpnext/doctypes/production_plan.json",
+      "sha256": "97105507e73908d3fe60793b06acaec31babaf21ce2a7265428c2cb2929596dc",
+      "source_path": "erpnext/manufacturing/doctype/production_plan/production_plan.json",
+      "labels": {
+        "company": "公司",
+        "posting_date": "计划日期",
+        "get_items_from": "需求来源",
+        "po_items": "生产明细",
+        "total_planned_qty": "计划总量"
+      },
+      "field_order": [
+        "company",
+        "posting_date",
+        "total_planned_qty",
+        "get_items_from",
+        "po_items"
+      ]
+    },
+    "production_plan_item": {
+      "doctype": "Production Plan Item",
+      "label": "计划产品",
+      "path": "assets/third-party/erpnext/doctypes/production_plan_item.json",
+      "sha256": "7895c505d3ce909a93615752f23257f6956bc5edf0b1152db591cfb45c36edc6",
+      "source_path": "erpnext/manufacturing/doctype/production_plan_item/production_plan_item.json",
+      "labels": {
+        "item_code": "产品编码",
+        "bom_no": "物料清单",
+        "planned_qty": "计划数量",
+        "warehouse": "成品仓",
+        "planned_start_date": "计划开工日",
+        "sales_order": "销售订单"
+      },
+      "field_order": [
+        "item_code",
+        "bom_no",
+        "planned_qty",
+        "warehouse",
+        "planned_start_date",
+        "sales_order"
+      ]
+    },
+    "work_order": {
+      "doctype": "Work Order",
+      "label": "生产工单",
+      "path": "assets/third-party/erpnext/doctypes/work_order.json",
+      "sha256": "6b985cd9e7265bd8f9c1d40afaa4d4304b598515f7fc9bb3fb7238769255a3be",
+      "source_path": "erpnext/manufacturing/doctype/work_order/work_order.json",
+      "labels": {
+        "production_item": "生产产品",
+        "bom_no": "物料清单",
+        "qty": "计划产量",
+        "sales_order": "来源订单",
+        "wip_warehouse": "在制品仓",
+        "fg_warehouse": "成品仓",
+        "planned_start_date": "计划开工日",
+        "required_items": "工单用料",
+        "operations": "工序"
+      },
+      "field_order": [
+        "production_item",
+        "bom_no",
+        "qty",
+        "sales_order",
+        "wip_warehouse",
+        "fg_warehouse",
+        "operations",
+        "required_items",
+        "planned_start_date"
+      ]
+    },
+    "work_order_item": {
+      "doctype": "Work Order Item",
+      "label": "工单用料",
+      "path": "assets/third-party/erpnext/doctypes/work_order_item.json",
+      "sha256": "ed7b4490d60caa876455231c1c302629fca2666f0b274738b46513b50abaf47f",
+      "source_path": "erpnext/manufacturing/doctype/work_order_item/work_order_item.json",
+      "labels": {
+        "item_code": "物料编码",
+        "item_name": "物料名称",
+        "required_qty": "需求数量",
+        "source_warehouse": "来源仓库",
+        "transferred_qty": "已转移数量",
+        "consumed_qty": "已消耗数量"
+      },
+      "field_order": [
+        "item_code",
+        "source_warehouse",
+        "item_name",
+        "required_qty",
+        "transferred_qty",
+        "consumed_qty"
+      ]
+    },
+    "job_card": {
+      "doctype": "Job Card",
+      "label": "工序卡",
+      "path": "assets/third-party/erpnext/doctypes/job_card.json",
+      "sha256": "75f109465266e8c7d50872d0f218b46dbe99c2e42ac097f9fb591f64a272546d",
+      "source_path": "erpnext/manufacturing/doctype/job_card/job_card.json",
+      "labels": {
+        "work_order": "生产工单",
+        "operation": "工序",
+        "workstation": "生产工位",
+        "for_quantity": "工序数量",
+        "total_completed_qty": "累计完成",
+        "total_time_in_mins": "累计工时",
+        "employee": "操作员",
+        "time_logs": "报工记录"
+      },
+      "field_order": [
+        "work_order",
+        "operation",
+        "for_quantity",
+        "workstation",
+        "employee",
+        "total_completed_qty",
+        "total_time_in_mins",
+        "time_logs"
+      ]
+    },
+    "stock_entry": {
+      "doctype": "Stock Entry",
+      "label": "库存单",
+      "path": "assets/third-party/erpnext/doctypes/stock_entry.json",
+      "sha256": "ddd752acdc3ada9afdf6a29b31007079b592903ecae046af258e910b5d8de13d",
+      "source_path": "erpnext/stock/doctype/stock_entry/stock_entry.json",
+      "labels": {
+        "stock_entry_type": "库存单类型",
+        "purpose": "业务类型",
+        "work_order": "生产工单",
+        "from_warehouse": "来源仓库",
+        "to_warehouse": "目标仓库",
+        "posting_date": "记账日期",
+        "items": "物料明细",
+        "fg_completed_qty": "完工数量"
+      },
+      "field_order": [
+        "stock_entry_type",
+        "purpose",
+        "posting_date",
+        "work_order",
+        "fg_completed_qty",
+        "from_warehouse",
+        "to_warehouse",
+        "items"
+      ]
+    },
+    "stock_entry_detail": {
+      "doctype": "Stock Entry Detail",
+      "label": "库存明细",
+      "path": "assets/third-party/erpnext/doctypes/stock_entry_detail.json",
+      "sha256": "115df19f30e25a163308c47fd1480be20daef857a62529dc1f1c89b49a2bd3c1",
+      "source_path": "erpnext/stock/doctype/stock_entry_detail/stock_entry_detail.json",
+      "labels": {
+        "item_code": "物料编码",
+        "item_name": "物料名称",
+        "qty": "数量",
+        "uom": "单位",
+        "s_warehouse": "来源仓库",
+        "t_warehouse": "目标仓库",
+        "batch_no": "批次",
+        "basic_rate": "单位成本",
+        "basic_amount": "材料金额"
+      },
+      "field_order": [
+        "s_warehouse",
+        "t_warehouse",
+        "item_code",
+        "item_name",
+        "qty",
+        "uom",
+        "basic_rate",
+        "basic_amount",
+        "batch_no"
+      ]
+    },
+    "quality_inspection": {
+      "doctype": "Quality Inspection",
+      "label": "质量检验",
+      "path": "assets/third-party/erpnext/doctypes/quality_inspection.json",
+      "sha256": "0d2596cc6e29526dd6c02ec27b2c13663835b5c70c047058956a2d753ffa4007",
+      "source_path": "erpnext/stock/doctype/quality_inspection/quality_inspection.json",
+      "labels": {
+        "inspection_type": "检验类型",
+        "reference_type": "来源类型",
+        "reference_name": "来源单据",
+        "item_code": "检验产品",
+        "sample_size": "样本数量",
+        "inspected_by": "检验员",
+        "status": "检验判定",
+        "remarks": "检验记录",
+        "readings": "检验项目"
+      },
+      "field_order": [
+        "status",
+        "inspection_type",
+        "reference_type",
+        "reference_name",
+        "item_code",
+        "sample_size",
+        "readings",
+        "inspected_by",
+        "remarks"
+      ]
+    },
+    "quality_inspection_reading": {
+      "doctype": "Quality Inspection Reading",
+      "label": "检验项目",
+      "path": "assets/third-party/erpnext/doctypes/quality_inspection_reading.json",
+      "sha256": "bec0712432d3007e0db9cbee4e0b0b5ac4f8a181b571f0825d93e0f12418165c",
+      "source_path": "erpnext/stock/doctype/quality_inspection_reading/quality_inspection_reading.json",
+      "labels": {
+        "specification": "检验项目",
+        "value": "检验标准",
+        "reading_value": "实测记录",
+        "status": "判定"
+      },
+      "field_order": [
+        "specification",
+        "status",
+        "value",
+        "reading_value"
+      ]
+    },
+    "delivery_note": {
+      "doctype": "Delivery Note",
+      "label": "交货单",
+      "path": "assets/third-party/erpnext/doctypes/delivery_note.json",
+      "sha256": "43801b48bf0c646fade340533d3d80c290381465c96d0a278555daadcbb1d59b",
+      "source_path": "erpnext/stock/doctype/delivery_note/delivery_note.json",
+      "labels": {
+        "customer": "客户名称",
+        "posting_date": "发运日期",
+        "set_warehouse": "发货仓库",
+        "shipping_address": "收货地址",
+        "items": "交货明细",
+        "transporter_name": "承运方",
+        "lr_no": "物流单号",
+        "total_qty": "发运总量"
+      },
+      "field_order": [
+        "customer",
+        "posting_date",
+        "set_warehouse",
+        "items",
+        "total_qty",
+        "shipping_address",
+        "lr_no",
+        "transporter_name"
+      ]
+    },
+    "delivery_note_item": {
+      "doctype": "Delivery Note Item",
+      "label": "交货明细",
+      "path": "assets/third-party/erpnext/doctypes/delivery_note_item.json",
+      "sha256": "c5432e3b1c1b6b44c4993da415740582b3f3760a2f63e567e5712e1f4d6b948a",
+      "source_path": "erpnext/stock/doctype/delivery_note_item/delivery_note_item.json",
+      "labels": {
+        "item_code": "商品编码",
+        "item_name": "商品名称",
+        "qty": "本次数量",
+        "uom": "单位",
+        "against_sales_order": "销售订单",
+        "warehouse": "出库仓",
+        "batch_no": "批次"
+      },
+      "field_order": [
+        "item_code",
+        "item_name",
+        "qty",
+        "uom",
+        "warehouse",
+        "against_sales_order",
+        "batch_no"
+      ]
+    },
+    "sales_invoice": {
+      "doctype": "Sales Invoice",
+      "label": "销售应收",
+      "path": "assets/third-party/erpnext/doctypes/sales_invoice.json",
+      "sha256": "977c58bcec841352a4475827e6cc99e94c44820f26c3e66e0eae263367d0fef3",
+      "source_path": "erpnext/accounts/doctype/sales_invoice/sales_invoice.json",
+      "labels": {
+        "customer": "客户名称",
+        "posting_date": "应收日期",
+        "due_date": "到期日",
+        "currency": "币种",
+        "grand_total": "应收金额",
+        "outstanding_amount": "未收金额",
+        "update_stock": "同步扣减库存",
+        "items": "应收明细"
+      },
+      "field_order": [
+        "customer",
+        "posting_date",
+        "due_date",
+        "currency",
+        "update_stock",
+        "items",
+        "grand_total",
+        "outstanding_amount"
+      ]
+    },
+    "sales_invoice_item": {
+      "doctype": "Sales Invoice Item",
+      "label": "应收商品",
+      "path": "assets/third-party/erpnext/doctypes/sales_invoice_item.json",
+      "sha256": "e92d6cee0b0f083b0bf958adc8dc0624755b4885259d836d7bd1709645d5dd78",
+      "source_path": "erpnext/accounts/doctype/sales_invoice_item/sales_invoice_item.json",
+      "labels": {
+        "item_code": "商品编码",
+        "item_name": "商品名称",
+        "qty": "数量",
+        "rate": "单价",
+        "amount": "金额",
+        "sales_order": "销售订单"
+      },
+      "field_order": [
+        "item_code",
+        "item_name",
+        "qty",
+        "rate",
+        "amount",
+        "sales_order"
+      ]
+    },
+    "payment_entry": {
+      "doctype": "Payment Entry",
+      "label": "收款单",
+      "path": "assets/third-party/erpnext/doctypes/payment_entry.json",
+      "sha256": "408576a8a5a0638c89559fa630a6e935ce8deedceb3dd064fb11c6924f5d55c8",
+      "source_path": "erpnext/accounts/doctype/payment_entry/payment_entry.json",
+      "labels": {
+        "payment_type": "收支类型",
+        "party_type": "往来类型",
+        "party": "客户",
+        "paid_to": "收款账户",
+        "posting_date": "收款日期",
+        "paid_amount": "本次收款金额",
+        "received_amount": "到账金额",
+        "reference_no": "银行到账流水",
+        "reference_date": "到账日期",
+        "references": "核销明细",
+        "total_allocated_amount": "核销总额"
+      },
+      "field_order": [
+        "payment_type",
+        "party_type",
+        "party",
+        "posting_date",
+        "paid_amount",
+        "received_amount",
+        "reference_no",
+        "reference_date",
+        "references",
+        "total_allocated_amount",
+        "paid_to"
+      ]
+    },
+    "payment_entry_reference": {
+      "doctype": "Payment Entry Reference",
+      "label": "收款核销",
+      "path": "assets/third-party/erpnext/doctypes/payment_entry_reference.json",
+      "sha256": "b025b0efeef4d2118eec4b9165753b0e65254f861fe82a072b2a33b5437130d4",
+      "source_path": "erpnext/accounts/doctype/payment_entry_reference/payment_entry_reference.json",
+      "labels": {
+        "reference_doctype": "单据类型",
+        "reference_name": "应收单号",
+        "total_amount": "应收总额",
+        "outstanding_amount": "待收金额",
+        "allocated_amount": "本次核销"
+      },
+      "field_order": [
+        "reference_doctype",
+        "reference_name",
+        "total_amount",
+        "outstanding_amount",
+        "allocated_amount"
+      ]
+    }
+  },
+  "upstream": [
+    {
+      "product": "frappe/frappe",
+      "commit": "91843840c709c5875578c0f95ccad5316965a58a",
+      "source_path": "frappe/public/js/frappe/form/section.js",
+      "path": "assets/third-party/frappe/section.js",
+      "sha256": "a2ab6f6ff96463c42f9b9a5f0737a0865f4d17d872e7a80909d61658807207f8"
+    },
+    {
+      "product": "frappe/frappe",
+      "commit": "91843840c709c5875578c0f95ccad5316965a58a",
+      "source_path": "frappe/public/js/frappe/form/column.js",
+      "path": "assets/third-party/frappe/column.js",
+      "sha256": "960f51a387cf206f34401dda2a1c48196f014138c6217fd2fde7caa68866d9c2"
+    }
+  ]
+}
